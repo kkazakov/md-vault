@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.4
+Name=MD Vault
+GenericName=Markdown Notes
+Comment=Edit Markdown notes and view local HTML pages read-only
+Exec=md-vault %f
+Icon=io.github.mdvault.MDVault
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=markdown;notes;vault;editor;html;
+MimeType=text/markdown;text/html;
+StartupNotify=true
+StartupWMClass=io.github.mdvault.MDVault

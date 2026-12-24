@@ -1,0 +1,16 @@
+[package]
+name = "document"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+pulldown-cmark = { workspace = true }
+html-escape = { workspace = true }
+html5ever = { workspace = true }
+markup5ever_rcdom = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+unicode-segmentation = { workspace = true }

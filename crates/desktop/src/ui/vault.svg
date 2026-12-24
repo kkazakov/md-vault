@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="174" viewBox="0 0 240 174">
+  <defs>
+    <linearGradient id="folder" x2=".35" y2="1">
+      <stop stop-color="#9286ff"/><stop offset="1" stop-color="#5440cb"/>
+    </linearGradient>
+    <linearGradient id="dial" x2=".25" y2="1">
+      <stop stop-color="#fff1ac"/><stop offset="1" stop-color="#ffba43"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="121" cy="156" rx="88" ry="6" fill="#6053be" opacity=".14"/>
+  <g stroke="#968bea" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M22 48h12m-6-6v12m171-24h8m-4-4v8M17 107h5"/>
+    <circle cx="221" cy="83" r="3"/>
+  </g>
+  <path d="M43 69V41q0-9 10-9h41l15 14h74q11 0 11 11v86H43Z" fill="#42329d"/>
+  <g transform="rotate(-10 101 60)">
+    <rect x="64" y="23" width="94" height="99" rx="7" fill="#cfcaff"/>
+    <path d="M78 40h45M78 50h58" stroke="#948ada" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <g transform="rotate(7 143 60)">
+    <path d="M105 12h49l25 24v74h-83V21q0-9 9-9" fill="#fff" stroke="#d5d4fb" stroke-width="2"/>
+    <path d="M154 12v16q0 8 8 8h17" fill="#d5d4fb"/>
+    <path d="M110 32h24M110 44h40M110 55h53" stroke="#a8a2eb" stroke-linecap="round" stroke-width="5"/>
+  </g>
+  <path d="M38 61h57l13 11h86q11 0 10 11l-9 60q-2 12-15 12H56q-12 0-14-12L30 72q-2-11 8-11Z" fill="url(#folder)" stroke="#a79cff" stroke-width="2"/>
+  <path d="M62 128v-29l14 17 14-17v29m21-29v26m-10-10 10 12 10-12" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"/>
+  <g transform="translate(175 126)">
+    <circle r="35" fill="#2a2464"/><circle r="29" fill="url(#dial)"/>
+    <g fill="none" stroke="#312965" stroke-width="4" stroke-linecap="round">
+      <circle r="15"/><path d="M0-29v10M0 19v10M-29 0h10M19 0h10M-7 6 8-7"/>
+    </g>
+  </g>
+</svg>

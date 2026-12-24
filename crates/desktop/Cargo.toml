@@ -1,0 +1,38 @@
+[package]
+name = "desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "md-vault"
+path = "src/main.rs"
+
+[dependencies]
+app = { workspace = true }
+document = { workspace = true }
+crux_core = { workspace = true }
+iced = { workspace = true, features = [
+    "tiny-skia",
+    "crisp",
+    "web-colors",
+    "thread-pool",
+    "linux-theme-detection",
+    "x11",
+    "wayland",
+    "image",
+    "svg",
+    "advanced",
+] }
+cosmic-text = { workspace = true }
+unicode-segmentation = { workspace = true }
+tokio = { workspace = true }
+notify = { workspace = true }
+rfd = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }

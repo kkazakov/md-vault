@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-label="MD Vault">
+  <defs>
+    <linearGradient id="vault-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="0.55" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#17153f"/>
+    </linearGradient>
+    <linearGradient id="page-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="dial-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App tile: rounded square with a subtle light rim for dark and light panels. -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#vault-bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="50" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4"/>
+
+  <!-- Note page with a folded corner. -->
+  <path d="M60 44h72l52 52v110a16 16 0 0 1-16 16H60a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16z" fill="url(#page-fill)"/>
+  <path d="M132 44v38a14 14 0 0 0 14 14h38z" fill="#c7d2fe"/>
+  <path d="M132 44l52 52" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+  <!-- Markdown write mark: down arrow and text rules. -->
+  <path d="M120 108v60" fill="none" stroke="#1e1b4b" stroke-width="14" stroke-linecap="round"/>
+  <path d="M96 144l24 26 24-26" fill="none" stroke="#1e1b4b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 196h96M72 216h60" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Vault dial badge. -->
+  <circle cx="190" cy="190" r="44" fill="#17153f"/>
+  <circle cx="190" cy="190" r="37" fill="url(#dial-fill)"/>
+  <circle cx="190" cy="190" r="21" fill="#17153f"/>
+  <circle cx="190" cy="190" r="9" fill="#fde68a"/>
+  <path d="M190 153v18M190 209v18M153 190h18M209 190h18" fill="none" stroke="#17153f" stroke-width="8" stroke-linecap="round"/>
+</svg>

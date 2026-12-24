@@ -1,0 +1,30 @@
+# Maintainer: MD Vault contributors <md-vault@example.invalid>
+pkgname=md-vault
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Edit Markdown notes and view local HTML pages read-only"
+arch=('x86_64')
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'hicolor-icon-theme')
+optdepends=(
+  'xdg-desktop-portal: folder picker via the desktop portal'
+  'zenity: folder picker fallback'
+)
+source=("md-vault-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+options=('!debug')
+
+build() {
+  cd "${srcdir}/md-vault-${pkgver}"
+  cargo build --release --locked --bin md-vault
+}
+
+package() {
+  cd "${srcdir}/md-vault-${pkgver}"
+  install -Dm755 target/release/md-vault "${pkgdir}/usr/bin/md-vault"
+  install -Dm644 packaging/io.github.mdvault.MDVault.desktop \
+    "${pkgdir}/usr/share/applications/io.github.mdvault.MDVault.desktop"
+  install -d "${pkgdir}/usr/share/icons"
+  cp -a packaging/icons/hicolor "${pkgdir}/usr/share/icons/hicolor"
+  chmod -R u=rwX,go=rX "${pkgdir}/usr/share/icons/hicolor"
+}

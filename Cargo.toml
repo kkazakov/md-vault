@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/document", "crates/app", "crates/desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+authors = ["MD Vault contributors"]
+
+[workspace.dependencies]
+document = { path = "crates/document" }
+app = { path = "crates/app" }
+crux_core = "0.20"
+iced = { version = "0.14", default-features = false }
+pulldown-cmark = "0.13"
+html5ever = "0.40"
+html-escape = "0.2"
+markup5ever_rcdom = "0.40"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "sync", "time", "net", "io-util"] }
+notify = "9"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+log = "0.4"
+env_logger = "0.11"
+cosmic-text = "0.19"
+unicode-segmentation = "1"
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = "thin"
