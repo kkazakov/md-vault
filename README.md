@@ -100,7 +100,7 @@ Open **Options** with the gear button or `Ctrl+,` to change theme, note width an
 Requires Linux x86-64 and Rust 1.92 or newer.
 
 ```bash
-# Run a debug build
+# Run locally with the optimized development profile
 cargo run --locked -p desktop --bin md-vault
 
 # Build an optimized binary at target/release/md-vault

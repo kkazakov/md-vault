@@ -30,6 +30,16 @@ env_logger = "0.11"
 cosmic-text = "0.19"
 unicode-segmentation = "1"
 
+[profile.dev]
+# Keep `cargo run` responsive for the software renderer and text shaping.
+opt-level = 2
+debug = 1
+debug-assertions = false
+overflow-checks = false
+lto = "thin"
+codegen-units = 16
+incremental = false
+
 [profile.release]
 opt-level = 2
 strip = true

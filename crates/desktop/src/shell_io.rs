@@ -800,9 +800,23 @@ pub fn spawn_watcher(
     let stop_thread = Arc::clone(&stop);
     std::thread::spawn(move || {
         let (raw_tx, raw_rx) = std::sync::mpsc::channel::<notify::Result<notify::Event>>();
-        let mut watcher = match notify::recommended_watcher(move |res| {
-            let _ = raw_tx.send(res);
-        }) {
+        let event_kinds = notify::EventKindMask::CREATE
+            | notify::EventKindMask::REMOVE
+            | notify::EventKindMask::MODIFY_DATA
+            | notify::EventKindMask::MODIFY_NAME;
+        let config = notify::Config::default().with_event_kinds(event_kinds);
+        let mut watcher = match <notify::RecommendedWatcher as notify::Watcher>::new(
+            move |res: notify::Result<notify::Event>| {
+                // Reads and metadata checks must not look like content edits.
+                if let Ok(event) = &res
+                    && !is_content_event(&event.kind)
+                {
+                    return;
+                }
+                let _ = raw_tx.send(res);
+            },
+            config,
+        ) {
             Ok(watcher) => watcher,
             Err(_) => return,
         };
@@ -855,6 +869,14 @@ pub fn spawn_watcher(
         drop(watcher);
     });
     stop
+}
+
+fn is_content_event(kind: &notify::EventKind) -> bool {
+    !matches!(
+        kind,
+        notify::EventKind::Access(_)
+            | notify::EventKind::Modify(notify::event::ModifyKind::Metadata(_))
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -1005,5 +1027,103 @@ pub fn ipc_start(
                 IpcStart::Disabled
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use iced::futures::channel::mpsc::UnboundedReceiver;
+    use std::time::Instant;
+
+    struct TempDir(PathBuf);
+
+    impl TempDir {
+        fn new() -> Self {
+            let unique = format!(
+                "md-vault-watch-test-{}-{}-{}",
+                std::process::id(),
+                TEMP_COUNTER.fetch_add(1, Ordering::Relaxed),
+                std::time::SystemTime::now()
+                    .duration_since(UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_nanos()
+            );
+            let path = std::env::temp_dir().join(unique);
+            std::fs::create_dir_all(&path).unwrap();
+            Self(path)
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn next_hint(
+        rx: &mut UnboundedReceiver<BridgeEvent>,
+        wait: Duration,
+    ) -> Option<Vec<PathBuf>> {
+        let deadline = Instant::now() + wait;
+        loop {
+            match rx.try_recv() {
+                Ok(BridgeEvent::WatcherHint { paths, .. }) => return Some(paths),
+                Ok(BridgeEvent::IpcOpen(_)) => {}
+                Err(_) if Instant::now() >= deadline => return None,
+                Err(_) => std::thread::sleep(Duration::from_millis(10)),
+            }
+        }
+    }
+
+    #[test]
+    fn watcher_ignores_reads_but_reports_content_edits() {
+        let temp = TempDir::new();
+        let note = temp.0.join("note.md");
+        let probe = temp.0.join("probe.md");
+        std::fs::write(&note, b"# One\n").unwrap();
+
+        let (tx, mut rx) = iced::futures::channel::mpsc::unbounded();
+        let stop = spawn_watcher(temp.0.clone(), 7, tx);
+
+        // Confirm the platform watcher is active before testing reads.
+        let start_deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            std::fs::write(&probe, b"probe").unwrap();
+            if next_hint(&mut rx, Duration::from_millis(250)).is_some() {
+                break;
+            }
+            assert!(
+                Instant::now() < start_deadline,
+                "filesystem watcher did not start"
+            );
+        }
+        std::thread::sleep(Duration::from_millis(250));
+        while rx.try_recv().is_ok() {}
+
+        // Listing and reading the vault are not edits.
+        for _ in 0..5 {
+            for entry in std::fs::read_dir(&temp.0).unwrap() {
+                let _ = entry.unwrap().file_name();
+            }
+            let _ = std::fs::read(&note).unwrap();
+            let _ = std::fs::metadata(&note).unwrap();
+        }
+        assert!(
+            next_hint(&mut rx, Duration::from_millis(250)).is_none(),
+            "reading vault files emitted a watcher hint"
+        );
+
+        // Real content changes must still reach the core.
+        std::fs::write(&note, b"# Two, edited outside the app\n").unwrap();
+        let paths = next_hint(&mut rx, Duration::from_secs(2))
+            .expect("watcher did not report an external content edit");
+        assert!(
+            paths.iter().any(|path| path.ends_with("note.md")),
+            "unexpected watcher paths: {paths:?}"
+        );
+
+        stop.store(true, Ordering::Relaxed);
+        std::thread::sleep(Duration::from_millis(200));
     }
 }
